@@ -90,6 +90,8 @@ namespace CoffeeShopApi
             services.AddScoped<MenuService>();
             services.AddSingleton<IDefaultMenuProvider, DefaultMenuProvider>();
             services.AddScoped<OrderService>();
+            services.AddOptions<OrderingOptions>()
+                .Bind(Configuration.GetSection(OrderingOptions.SectionName));
             services.AddScoped<NotificationService>();
             services.AddScoped<NotificationSettingsService>();
             services.AddScoped<ISmsSender, DisabledSmsSender>();

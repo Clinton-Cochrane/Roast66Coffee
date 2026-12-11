@@ -898,3 +898,26 @@
     transition: none;
   }
 }
+
+.r66-order-coming-soon {
+  max-width: 40rem;
+  padding-block: 2rem 3rem;
+}
+
+.r66-order-coming-soon-link {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.45rem;
+  background: var(--r66-rust);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r66-order-coming-soon-link:hover {
+  background: var(--r66-rust-dark);
+  color: #ffffff;
+}

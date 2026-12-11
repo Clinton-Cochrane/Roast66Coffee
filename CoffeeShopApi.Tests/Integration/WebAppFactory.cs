@@ -96,7 +96,9 @@ public class WebAppFactory : WebApplicationFactory<Program>
                 ["ForwardedHeaders:ClientIpHeader"] = "CF-Connecting-IP",
                 ["ForwardedHeaders:KnownProxies"] = "127.0.0.1",
                 ["ForwardedHeaders:KnownNetworks"] = "",
-                ["ForwardedHeaders:ForwardLimit"] = "1"
+                ["ForwardedHeaders:ForwardLimit"] = "1",
+                // Most API tests exercise order creation; OnlineOrderingPauseApiTests covers the paused default.
+                ["Ordering:AcceptOnlineOrders"] = "true"
             };
             if (_loginPermitLimit.HasValue)
             {

@@ -106,7 +106,8 @@ public class OrderIdempotencyPostgresTests
                     ["AllowedOrigins"] = "http://localhost",
                     ["Jwt:Key"] = "IntegrationTestSigningKey_NotForProduction_Min32Chars___",
                     ["Jwt:Issuer"] = "Roast66Coffee",
-                    ["Jwt:Audience"] = "Roast66Coffee"
+                    ["Jwt:Audience"] = "Roast66Coffee",
+                    ["Ordering:AcceptOnlineOrders"] = "true"
                 });
             });
             builder.ConfigureTestServices(services =>

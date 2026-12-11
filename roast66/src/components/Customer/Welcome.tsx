@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaMugHot } from "react-icons/fa";
 import { useI18n } from "../../i18n/LanguageContext";
+import { ONLINE_ORDERING_ENABLED } from "../../config";
 import logo from "../../logo-sign.svg";
 import HomePhoto from "./HomePhoto";
 
@@ -29,11 +30,13 @@ function Welcome() {
           <p className="r66-hero-body">{t("home.heroBody")}</p>
 
           <div className="r66-hero-actions">
-            <Link to="/order" className="r66-hero-order">
-              <img src={logo} alt="" aria-hidden="true" />
-              {t("home.orderNow")}
-              <FaArrowRight aria-hidden="true" />
-            </Link>
+            {ONLINE_ORDERING_ENABLED ? (
+              <Link to="/order" className="r66-hero-order">
+                <img src={logo} alt="" aria-hidden="true" />
+                {t("home.orderNow")}
+                <FaArrowRight aria-hidden="true" />
+              </Link>
+            ) : null}
             <Link to="/menu" className="r66-hero-menu">
               {t("home.viewMenu")}
               <FaMugHot aria-hidden="true" />

@@ -148,6 +148,9 @@ export const esMx: Messages = {
   },
   order: {
     placeYourOrder: "Hacer pedido",
+    comingSoonTitle: "Los pedidos en línea llegarán pronto",
+    comingSoonBody:
+      "Estamos preparando los pedidos en línea. Mientras tanto, visítanos en el tráiler y ordena en persona. Mira el menú para planear tu próxima bebida.",
     checkOrderStatus: "Ver estado del pedido",
     namePlaceholder: "Nombre",
     phonePlaceholder: "Teléfono para cuando el pedido esté listo",

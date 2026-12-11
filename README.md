@@ -149,6 +149,8 @@ ASP.NET environment variables use double underscores for nested keys, such as
 | `VITE_API_URL` | API base URL including `/api`, with no trailing slash. |
 | `VITE_USE_STATIC_MENU` | `true` selects `public/data/menu.json`; `false` selects the API. Local development defaults to the snapshot; Compose forces API reads. |
 | `VITE_ENABLE_ONLINE_PAYMENTS` | Enables checkout UI when `true`; disabled in the example settings. |
+| `Ordering__AcceptOnlineOrders` | API accepts `POST /api/order` only when `true`; otherwise it returns 503 "coming soon". Off by default. |
+| `VITE_ENABLE_ONLINE_ORDERING` | Shows the order form and Order buttons when `true`; otherwise `/order` shows "coming soon". Off by default. Turn on together with `Ordering__AcceptOnlineOrders`. |
 
 Vite configuration is embedded at build time. Rebuild the frontend after changing
 settings for a Docker or hosted build. Keep local `.env` and `appsettings.json`

@@ -16,6 +16,7 @@ interface ImportMetaEnv {
   readonly VITE_ENABLE_ONLINE_PAYMENTS?: string;
   /** Legacy alias retained for existing deployments. */
   readonly VITE_ENABLE_STRIPE_CHECKOUT?: string;
+  readonly VITE_ENABLE_ONLINE_ORDERING?: string;
   readonly VITE_VAPID_PUBLIC_KEY?: string;
 }
 

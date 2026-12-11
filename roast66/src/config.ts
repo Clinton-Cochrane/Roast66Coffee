@@ -15,3 +15,10 @@ const isLocalBrowser =
 export const USE_STATIC_MENU =
   staticMenuSetting === "true" ||
   (staticMenuSetting !== "false" && (import.meta.env.DEV || isLocalBrowser));
+
+/**
+ * Online ordering is off unless the build sets VITE_ENABLE_ONLINE_ORDERING=true.
+ * Pair it with the API's Ordering__AcceptOnlineOrders setting.
+ */
+export const ONLINE_ORDERING_ENABLED =
+  import.meta.env.VITE_ENABLE_ONLINE_ORDERING?.trim().toLowerCase() === "true";

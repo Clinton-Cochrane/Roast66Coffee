@@ -6,6 +6,8 @@ import { JSDOM } from "jsdom";
 
 const origin = "https://www.roast66coffee.com";
 const paths = ["/", "/about", "/menu", "/order"];
+// /order stays indexed, but pages only link to it while online ordering is on.
+const alwaysLinkedPaths = ["/", "/about", "/menu"];
 const output = (path) => path === "/" ? "index.html" : `${path.slice(1)}.html`;
 const titles = new Set();
 const descriptions = new Set();
@@ -52,7 +54,7 @@ for (const path of paths) {
     assert.equal(document.querySelector('meta[property="og:title"]').content, document.title);
     assert.equal(document.querySelector('meta[property="og:description"]').content, description);
     assert.ok(!html.includes("You need to enable JavaScript to run this app"));
-    for (const route of paths) {
+    for (const route of alwaysLinkedPaths) {
       assert.ok(document.querySelector(`a[href="${route}"]`), `missing crawlable link to ${route}`);
     }
     for (const asset of document.querySelectorAll('[src^="/assets/"], link[href^="/assets/"]')) {

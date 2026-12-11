@@ -53,7 +53,7 @@ export function renderPage(pathname: string) {
         <main id="main-content" tabIndex={-1}>
           <Page />
           <noscript>
-            <p>Enable JavaScript for current menu availability, prices, and online ordering.
+            <p>Enable JavaScript for current menu availability and prices.
               Follow <a href="https://www.instagram.com/roast66coffee/">Roast 66 Coffee on Instagram</a> for upcoming stops and event requests.</p>
           </noscript>
         </main>
