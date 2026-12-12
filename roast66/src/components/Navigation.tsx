@@ -17,6 +17,7 @@ import {
   isOrderStatusUnavailable,
 } from "../lib/orderStatusLookup";
 import { useI18n } from "../i18n/LanguageContext";
+import { ONLINE_ORDERING_ENABLED } from "../config";
 
 const merchUrl = "https://roast-66-coffee.printify.me/products";
 
@@ -160,10 +161,12 @@ function Navigation() {
             </button>
 
             <span className="relative">
-              <NavLink to="/order" className="r66-order-now">
-                {t("nav.orderNow")}
-                <img src={logo} alt="" aria-hidden="true" />
-              </NavLink>
+              {ONLINE_ORDERING_ENABLED ? (
+                <NavLink to="/order" className="r66-order-now">
+                  {t("nav.orderNow")}
+                  <img src={logo} alt="" aria-hidden="true" />
+                </NavLink>
+              ) : null}
               {hasActiveTrackedOrder ? (
                 <Link
                   to={`/order-status?token=${encodeURIComponent(orderTrackingSession.trackingToken)}`}

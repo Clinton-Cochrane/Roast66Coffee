@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Options;
+using CoffeeShopApi.Middleware;
 using CoffeeShopApi.Models;
 using CoffeeShopApi.Services;
 
@@ -21,15 +23,18 @@ public class OrderController : ControllerBase
     private readonly OrderService _orderService;
     private readonly NotificationService _notificationService;
     private readonly IStaffPushNotificationQueue _staffPushQueue;
+    private readonly OrderingOptions _orderingOptions;
 
     public OrderController(
         OrderService orderService,
         NotificationService notificationService,
-        IStaffPushNotificationQueue staffPushQueue)
+        IStaffPushNotificationQueue staffPushQueue,
+        IOptions<OrderingOptions> orderingOptions)
     {
         _orderService = orderService;
         _notificationService = notificationService;
         _staffPushQueue = staffPushQueue;
+        _orderingOptions = orderingOptions.Value;
     }
 
     [AllowAnonymous]
@@ -78,6 +83,15 @@ public class OrderController : ControllerBase
         [FromHeader(Name = "X-Idempotency-Key")] string? idempotencyKey,
         CancellationToken cancellationToken)
     {
+        if (!_orderingOptions.AcceptOnlineOrders)
+        {
+            HttpContext.Features.Set(new ExpectedServerResponseFeature());
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new
+            {
+                message = "Online ordering is coming soon."
+            });
+        }
+
         var key = idempotencyKey?.Trim();
         if (string.IsNullOrEmpty(key) || key.Length > MaxIdempotencyKeyLength)
         {

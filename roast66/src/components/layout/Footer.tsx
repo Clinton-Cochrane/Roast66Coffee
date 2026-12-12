@@ -2,6 +2,7 @@ import React from "react";
 import { FaInstagram } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { useI18n } from "../../i18n/LanguageContext";
+import { ONLINE_ORDERING_ENABLED } from "../../config";
 import logo from "../../logo-sign.svg";
 
 type FooterProps = {
@@ -24,7 +25,7 @@ const Footer = ({ year = new Date().getFullYear() }: FooterProps) => {
         <nav className="r66-footer-links" aria-label={t("footer.navigationLabel")}>
           <Link to="/about">{t("nav.contactAbout")}</Link>
           <Link to="/menu">{t("nav.menu")}</Link>
-          <Link to="/order">{t("nav.orderNow")}</Link>
+          {ONLINE_ORDERING_ENABLED ? <Link to="/order">{t("nav.orderNow")}</Link> : null}
           <a href="https://roast-66-coffee.printify.me/products" target="_blank" rel="noopener noreferrer">
             {t("nav.merch")}
           </a>

@@ -15,5 +15,7 @@ export default defineConfig({
     setupFiles: "./src/setupTests.ts",
     css: true,
     restoreMocks: true,
+    // Most tests exercise ordering; onlineOrderingPaused.test.tsx covers the paused default.
+    env: { VITE_ENABLE_ONLINE_ORDERING: "true" },
   },
 });

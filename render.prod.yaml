@@ -72,6 +72,8 @@ projects:
                 sync: false
               - key: Notifications__SmsEnabled
                 value: "false"
+              - key: Ordering__AcceptOnlineOrders
+                value: "false"
               - key: DataRetention__CompletedOrderHours
                 value: "48"
               - key: DataRetention__OperationalLogDays
@@ -155,6 +157,8 @@ projects:
               - key: VITE_USE_STATIC_MENU
                 value: "false"
               - key: VITE_ENABLE_ONLINE_PAYMENTS
+                value: "false"
+              - key: VITE_ENABLE_ONLINE_ORDERING
                 value: "false"
               - key: VITE_VAPID_PUBLIC_KEY
                 sync: false

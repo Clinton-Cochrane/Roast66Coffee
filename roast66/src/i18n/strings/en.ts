@@ -144,6 +144,9 @@ export const en = {
   },
   order: {
     placeYourOrder: "Place Order",
+    comingSoonTitle: "Online ordering is coming soon",
+    comingSoonBody:
+      "We're getting online ordering ready. Until then, come see us at the trailer and order in person. Browse the menu to plan your next drink.",
     checkOrderStatus: "Check Order Status",
     namePlaceholder: "Name",
     phonePlaceholder: "Phone For When Order Is Ready",

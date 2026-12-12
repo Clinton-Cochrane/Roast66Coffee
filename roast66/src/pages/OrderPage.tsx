@@ -24,6 +24,8 @@ import {
   getOrCreateOrderIdempotencyKey,
 } from "../lib/orderSubmissionIdempotency";
 import "../styles/OrderPage.css";
+import { ONLINE_ORDERING_ENABLED } from "../config";
+import OrderingComingSoon from "../components/Customer/OrderingComingSoon";
 
 const MOBILE_ORDER_MEDIA_QUERY = "(max-width: 960px)";
 const MAX_LINE_QUANTITY = 12;
@@ -49,7 +51,11 @@ type OrderPageProps = {
  * snapshots. `cartLineId` is intentionally separate from a menu ID so the same
  * drink can appear more than once with different notes or add-ons.
  */
-function OrderPage({ onOrderCompleted, isActive = true }: OrderPageProps) {
+function OrderPage(props: OrderPageProps) {
+  return ONLINE_ORDERING_ENABLED ? <OrderForm {...props} /> : <OrderingComingSoon />;
+}
+
+function OrderForm({ onOrderCompleted, isActive = true }: OrderPageProps) {
   const { locale, t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();

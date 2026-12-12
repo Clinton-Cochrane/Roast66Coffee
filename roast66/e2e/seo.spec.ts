@@ -25,10 +25,10 @@ test("client navigation updates the prerendered metadata without duplicates", as
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.roast66coffee.com/about");
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
-  await page.locator('footer a[href="/order"]').click();
+  await page.locator('footer a[href="/menu"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.roast66coffee.com/order");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.roast66coffee.com/menu");
 });
 
 test("direct app routes are noindex and missing crawl files are 404", async ({ request }) => {

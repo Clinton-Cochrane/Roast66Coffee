@@ -6,6 +6,7 @@ import Button from "../common/Button";
 import CategoryType from "../../constants/categories";
 import Loading from "../common/Loading";
 import { useI18n } from "../../i18n/LanguageContext";
+import { ONLINE_ORDERING_ENABLED } from "../../config";
 import { canOrderMenuItemDirectly } from "../../utils/canOrderMenuItemDirectly";
 import { FaRoute, FaStar } from "react-icons/fa";
 import type { MenuItemDto } from "../../types/api";
@@ -178,7 +179,7 @@ function Menu() {
                         <div className="min-h-[4.5rem]">
                           <p className="line-clamp-2 text-[#5b4940]">{item.description}</p>
                         </div>
-                        {canOrderMenuItemDirectly(item) ? (
+                        {ONLINE_ORDERING_ENABLED && canOrderMenuItemDirectly(item) ? (
                           <div className="mt-auto pt-5">
                             <Button
                               type="button"
