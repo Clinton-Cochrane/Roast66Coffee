@@ -12,6 +12,10 @@ updates:
         patterns:
           - "vite"
           - "@vitejs/plugin-react"
+    ignore:
+      # 1.6.28+ requires TypeScript 6; the app is on TypeScript 5.7. Remove after upgrading TypeScript.
+      - dependency-name: "@vitest/eslint-plugin"
+        versions: [">=1.6.28"]
     labels:
       - "dependencies"
       - "frontend"
